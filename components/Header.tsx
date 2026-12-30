@@ -1,3 +1,26 @@
 import Link from 'next/link';
 import { Heart, Menu } from 'lucide-react';
-export default function Header(){return <header style={{background:'white',borderBottom:'1px solid #eee6df'}}><div className="container" style={{height:76,display:'flex',alignItems:'center',justifyContent:'space-between',gap:24}}><Link href="/" style={{display:'flex',alignItems:'center',gap:10}}><span style={{width:38,height:38,borderRadius:13,background:'var(--wine)',color:'white',display:'grid',placeItems:'center'}}><Heart size={20} fill="currentColor"/></span><span><b style={{fontSize:20,color:'var(--wine)'}}>বিবাহ নীড়</b><small style={{display:'block',fontSize:10,color:'#9b8359'}}>বিশ্বাস • সম্মান • সম্পর্ক</small></span></Link><nav style={{display:'flex',alignItems:'center',gap:22,fontSize:14,fontWeight:600}} className="desktop-nav"><Link href="/#how">যেভাবে কাজ করে</Link><Link href="/#features">ফিচার</Link><Link href="/#membership">মেম্বারশিপ</Link><Link href="/login">লগইন</Link><Link className="btn btn-primary" href="/register">প্রোফাইল তৈরি</Link></nav><Link href="/login" className="mobile-cta" aria-label="লগইন"><Menu/></Link></div><style>{`.mobile-cta{display:none}@media(max-width:760px){.desktop-nav{display:none!important}.mobile-cta{display:block}}`}</style></header>}
+
+export default function Header() {
+  return (
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link href="/" className="brand">
+          <span className="brand-mark"><Heart size={19} fill="currentColor" /></span>
+          <span className="brand-text">
+            <b>বিবাহ নীড়</b>
+            <small>বিশ্বাস • সম্মান • সম্পর্ক</small>
+          </span>
+        </Link>
+        <nav className="desktop-nav">
+          <Link href="/#how">যেভাবে কাজ করে</Link>
+          <Link href="/#features">ফিচার</Link>
+          <Link href="/#membership">মেম্বারশিপ</Link>
+          <Link href="/login">লগইন</Link>
+          <Link className="btn btn-primary btn-sm" href="/register">প্রোফাইল তৈরি</Link>
+        </nav>
+        <Link href="/login" className="mobile-cta" aria-label="লগইন"><Menu size={20} /></Link>
+      </div>
+    </header>
+  );
+}

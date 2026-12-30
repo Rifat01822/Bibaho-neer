@@ -1,4 +1,157 @@
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, HeartHandshake, LockKeyhole, Search, ShieldCheck, Sparkles, Crown } from 'lucide-react';
+import { ArrowRight, BadgeCheck, HeartHandshake, LockKeyhole, Search, ShieldCheck, Sparkles, UsersRound, Quote, Flower2 } from 'lucide-react';
 import Header from '@/components/Header';
-export default function Home(){return <><Header/><main><section style={{background:'radial-gradient(circle at 80% 20%,#f2e4d6 0,transparent 34%),linear-gradient(120deg,#fffaf5,#f8f0e9)',padding:'76px 0 84px'}}><div className="container" style={{display:'grid',gridTemplateColumns:'1.05fr .95fr',gap:50,alignItems:'center'}}><div><div className="eyebrow">বিশ্বাসের সঙ্গে নতুন পরিচয়ের শুরু</div><h1 style={{fontSize:'clamp(38px,5.4vw,64px)',lineHeight:1.25,color:'var(--wine)',margin:'18px 0'}}>আপনার জীবনের গল্পে আসুক <i style={{color:'var(--gold)'}}>সুন্দর</i> এক অধ্যায়।</h1><p className="muted" style={{fontSize:17,lineHeight:1.9,maxWidth:520}}>বাংলাদেশের প্রাপ্তবয়স্কদের জন্য একটি আধুনিক, যত্নশীল ও গোপনীয়তাকে গুরুত্ব দেওয়া ম্যাট্রিমনি প্ল্যাটফর্ম।</p><div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link className="btn btn-primary" href="/register">প্রোফাইল তৈরি করুন <ArrowRight size={17}/></Link><Link className="btn btn-outline" href="/demo">ডেমো দেখুন</Link></div><div style={{display:'flex',gap:22,flexWrap:'wrap',marginTop:34,color:'#6f6264',fontSize:12}}><span><ShieldCheck size={16} color="#287653" style={{display:'inline',verticalAlign:'middle'}}/> গোপনীয়তা সুরক্ষা</span><span><BadgeCheck size={16} color="var(--gold)" style={{display:'inline',verticalAlign:'middle'}}/> প্রোফাইল পর্যালোচনা</span><span><LockKeyhole size={16} style={{display:'inline',verticalAlign:'middle'}}/> নিরাপদ সংযোগ</span></div></div><div style={{position:'relative',minHeight:390,display:'grid',placeItems:'center'}}><div style={{position:'absolute',width:'82%',height:350,borderRadius:'48% 48% 22px 22px',background:'linear-gradient(145deg,#ead6c9,#c9a98f)',transform:'rotate(4deg)'}}/><div className="card" style={{position:'relative',width:'min(340px,90%)',padding:25,textAlign:'center',transform:'rotate(-3deg)'}}><div style={{width:112,height:112,borderRadius:'50%',margin:'0 auto 17px',background:'linear-gradient(135deg,#d8b7a4,#f4e4d9)',display:'grid',placeItems:'center',fontSize:38,color:'var(--wine)'}}>বী</div><div className="pill">একটি অর্থবহ পরিচয়ের পথে</div><h2 style={{color:'var(--wine)',fontSize:25,margin:'14px 0 6px'}}>পরিচয়ে থাকুক আস্থা</h2><p className="muted" style={{fontSize:13,lineHeight:1.8}}>সঠিক তথ্য, পারস্পরিক সম্মান এবং নিরাপদ যোগাযোগের ভিত্তিতে এগিয়ে চলুন।</p><div style={{height:1,background:'#eee5dd',margin:'18px 0'}}/><div style={{display:'flex',justifyContent:'space-around',fontSize:12}}><span>গোপনীয়তা</span><span>১৮+</span><span>বাংলাদেশ</span></div></div><div style={{position:'absolute',bottom:25,left:0,background:'white',padding:'12px 16px',borderRadius:14,boxShadow:'0 8px 25px #3b1b1218',fontSize:12,display:'flex',gap:8,alignItems:'center'}}><Sparkles color="var(--gold)" size={18}/> যত্ন নিয়ে তৈরি পরিচয়</div></div></div></section><section id="features" className="section"><div className="container"><div style={{textAlign:'center',maxWidth:650,margin:'0 auto 38px'}}><div className="eyebrow">আস্থাকে ঘিরে তৈরি</div><h2 style={{fontSize:36,color:'var(--wine)',margin:'12px 0'}}>জীবনসঙ্গী খোঁজার আরও সুন্দর উপায়</h2><p className="muted">নিরাপত্তা ও ব্যক্তিগত তথ্যের সুরক্ষা বজায় রেখে পরিচিত হওয়ার প্রয়োজনীয় সুবিধা।</p></div><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:18}}>{[{i:<Search/>,t:'স্মার্ট সার্চ',d:'এলাকা, শিক্ষা, পেশা ও পছন্দ অনুযায়ী প্রোফাইল খুঁজুন।'},{i:<BadgeCheck/>,t:'প্রোফাইল যাচাই',d:'যাচাই ও মডারেশন প্রক্রিয়ার মাধ্যমে আস্থা বাড়ান।'},{i:<HeartHandshake/>,t:'পারস্পরিক ম্যাচ',d:'দুই পক্ষের আগ্রহ মিললে যোগাযোগের সুযোগ তৈরি হয়।'},{i:<LockKeyhole/>,t:'ব্যক্তিগত তথ্যের সুরক্ষা',d:'যোগাযোগের তথ্য নিয়ন্ত্রণে রাখুন এবং নিরাপদ থাকুন।'}].map(x=><div className="card" key={x.t} style={{padding:24}}><div style={{color:'var(--gold)',marginBottom:18}}>{x.i}</div><h3 style={{color:'var(--wine)',margin:'0 0 9px'}}>{x.t}</h3><p className="muted" style={{fontSize:14,lineHeight:1.8,margin:0}}>{x.d}</p></div>)}</div></div></section><section id="how" style={{background:'#f2e9e1',padding:'64px 0'}}><div className="container"><div className="eyebrow">সহজ, সম্মানজনক ও নিরাপদ</div><h2 style={{fontSize:34,color:'var(--wine)',margin:'10px 0 28px'}}>যেভাবে কাজ করে বিবাহ নীড়</h2><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:16}}>{[['০১','প্রোফাইল তৈরি','সঠিক তথ্য ও পছন্দ দিয়ে প্রোফাইল সাজান।'],['০২','যাচাই সম্পন্ন','প্রোফাইল পর্যালোচনার জন্য জমা দিন।'],['০৩','প্রোফাইল খুঁজুন','উপযুক্ত প্রাপ্তবয়স্ক সদস্যদের প্রোফাইল দেখুন।'],['০৪','পারস্পরিক আগ্রহ','দুই পক্ষের সম্মতি হলে যোগাযোগ করুন।']].map(x=><div key={x[0]} style={{padding:20,background:'#fff',borderRadius:16}}><b style={{color:'var(--gold)',fontSize:13}}>{x[0]}</b><h3 style={{color:'var(--wine)',margin:'10px 0'}}>{x[1]}</h3><p className="muted" style={{fontSize:13,lineHeight:1.8}}>{x[2]}</p></div>)}</div></div></section><section id="membership" className="section"><div className="container" style={{textAlign:'center'}}><div className="eyebrow">মেম্বারশিপ</div><h2 style={{fontSize:36,color:'var(--wine)',margin:'12px 0'}}>আপনার প্রয়োজন অনুযায়ী প্যাকেজ</h2><p className="muted">মূল্য ও সুবিধা অ্যাডমিন প্যানেল থেকে নির্ধারণ করা হবে।</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:18,maxWidth:850,margin:'30px auto'}}>{[['সাপ্তাহিক','স্বল্প সময়ের জন্য শুরু'],['মাসিক','আরও সময় নিয়ে খোঁজার সুযোগ'],['বার্ষিক','দীর্ঘমেয়াদি সদস্যপদ']].map((p,i)=><div className="card" key={p[0]} style={{padding:24,textAlign:'left',borderTop:i===1?'3px solid var(--gold)':undefined}}><span className="pill">{i===1?'জনপ্রিয়':'মেম্বারশিপ'}</span><h3 style={{fontSize:25,color:'var(--wine)',margin:'15px 0 6px'}}>{p[0]}</h3><p className="muted" style={{fontSize:13}}>{p[1]}</p><Link href="/register" className="btn btn-outline" style={{width:'100%',marginTop:12}}>বিস্তারিত দেখুন</Link></div>)}</div><p className="muted" style={{fontSize:12}}>bKash, Nagad ও কার্ড পেমেন্ট মার্চেন্ট অনুমোদন এবং গেটওয়ে কনফিগারেশনের পর চালু হবে।</p></div></section><section style={{background:'var(--wine)',color:'white',padding:'55px 0'}}><div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:24,flexWrap:'wrap'}}><div><div className="eyebrow" style={{color:'#e2c88e'}}>শুরু হোক যত্নের সঙ্গে</div><h2 style={{fontSize:30,margin:'10px 0'}}>আপনার পরিচয়টি সুন্দরভাবে তুলে ধরুন।</h2><p style={{color:'#eadde0',margin:0}}>একটি সৎ পরিচয় হতে পারে নতুন অধ্যায়ের শুরু।</p></div><Link href="/register" className="btn" style={{background:'white',color:'var(--wine)'}}>প্রোফাইল তৈরি করুন <ArrowRight size={17}/></Link></div></section></main><footer style={{background:'#32101e',color:'#e7dce0',padding:'25px 0',fontSize:12}}><div className="container" style={{display:'flex',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}><span>© {new Date().getFullYear()} বিবাহ নীড়</span><span>শুধুমাত্র ১৮ বছর বা তার বেশি বয়সীদের জন্য · গোপনীয়তা · নিরাপত্তা · শর্তাবলি</span></div></footer><style>{`@media(max-width:760px){.container{width:calc(100% - 30px)}section .container[style*="grid-template-columns:1.05fr"]{grid-template-columns:1fr!important}.section{padding:54px 0}}`}</style></>}
+
+const features = [
+  { icon: <Search size={22} />, title: 'স্মার্ট সার্চ', text: 'এলাকা, শিক্ষা, পেশা ও পছন্দ অনুযায়ী প্রোফাইল খুঁজুন।' },
+  { icon: <BadgeCheck size={22} />, title: 'প্রোফাইল যাচাই', text: 'যাচাই ও মডারেশন প্রক্রিয়ার মাধ্যমে আস্থা বাড়ান।' },
+  { icon: <HeartHandshake size={22} />, title: 'পারস্পরিক ম্যাচ', text: 'দুই পক্ষের আগ্রহ মিললে যোগাযোগের সুযোগ তৈরি হয়।' },
+  { icon: <LockKeyhole size={22} />, title: 'ব্যক্তিগত তথ্যের সুরক্ষা', text: 'যোগাযোগের তথ্য নিয়ন্ত্রণে রাখুন এবং নিরাপদ থাকুন।' },
+];
+
+const steps = [
+  { title: 'প্রোফাইল তৈরি', text: 'সঠিক তথ্য ও পছন্দ দিয়ে প্রোফাইল সাজান।' },
+  { title: 'যাচাই সম্পন্ন', text: 'প্রোফাইল পর্যালোচনার জন্য জমা দিন।' },
+  { title: 'প্রোফাইল খুঁজুন', text: 'উপযুক্ত প্রাপ্তবয়স্ক সদস্যদের প্রোফাইল দেখুন।' },
+  { title: 'পারস্পরিক আগ্রহ', text: 'দুই পক্ষের সম্মতি হলে যোগাযোগ করুন।' },
+];
+
+const plans = [
+  { name: 'সাপ্তাহিক', text: 'স্বল্প সময়ের জন্য শুরু', featured: false },
+  { name: 'মাসিক', text: 'আরও সময় নিয়ে খোঁজার সুযোগ', featured: true },
+  { name: 'বার্ষিক', text: 'দীর্ঘমেয়াদি সদস্যপদ', featured: false },
+];
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="hero">
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <span className="hero-kicker"><Flower2 size={15} /> বিশ্বাসের বন্ধনে নতুন শুরু</span>
+              <h1>জীবনের গল্পে <em>সুন্দর</em> এক অধ্যায়ের শুরু হোক।</h1>
+              <p className="lead">
+                পরিচয়ের শুরু হোক সম্মান, আন্তরিকতা আর আস্থায়। বাংলাদেশের <strong>১৮ বছর বা তার বেশি বয়সীদের</strong> জন্য তৈরি আধুনিক ম্যাট্রিমনি প্ল্যাটফর্ম।
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-primary" href="/register">
+                  প্রোফাইল তৈরি করুন <ArrowRight size={17} />
+                </Link>
+                <Link className="btn btn-outline" href="/demo">ডেমো দেখুন</Link>
+              </div>
+              <ul className="trust-row">
+                <li><ShieldCheck size={16} color="#287653" /> গোপনীয়তা সুরক্ষা</li>
+                <li><BadgeCheck size={16} color="#9a7535" /> প্রোফাইল পর্যালোচনা</li>
+                <li><LockKeyhole size={16} /> নিরাপদ সংযোগ</li>
+              </ul>
+            </div>
+
+            <div className="hero-art" aria-hidden="true">
+              <div className="hero-photo-frame"><div className="hero-photo-caption"><span>একসাথে পথচলার স্বপ্ন</span><b>বিবাহ নীড়</b></div></div>
+              <div className="arch">
+                <div className="arch-inner">
+                  <span className="arch-mark">বি</span>
+                  <span className="arch-rule" />
+                  <p>পরিচয়ে থাকুক আস্থা</p>
+                  <div className="arch-facts">
+                    <span>গোপনীয়তা</span>
+                    <span>১৮+</span>
+                    <span>বাংলাদেশ</span>
+                  </div>
+                </div>
+              </div>
+              <div className="float-badge">
+                <Sparkles size={18} color="#c4a064" /> যত্ন নিয়ে তৈরি পরিচয়
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="proof-strip"><div className="container proof-grid"><div><UsersRound size={21}/><span><b>সম্মানজনক পরিচয়</b><small>প্রতিটি প্রোফাইলে মর্যাদা</small></span></div><div><ShieldCheck size={21}/><span><b>নিরাপত্তাকে অগ্রাধিকার</b><small>গোপনীয়তা মাথায় রেখে</small></span></div><div><HeartHandshake size={21}/><span><b>পারস্পরিক সম্মতি</b><small>দুই পক্ষের আগ্রহই মুখ্য</small></span></div></div></section>
+
+        <section id="features" className="section">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">কেন বিবাহ নীড়</span>
+              <h2>জীবনসঙ্গী খোঁজার <strong>আরও সুন্দর উপায়</strong></h2>
+              <p>নিরাপত্তা ও ব্যক্তিগত তথ্যের সুরক্ষা বজায় রেখে পরিচিত হওয়ার প্রয়োজনীয় সুবিধা।</p>
+            </div>
+            <div className="feature-grid">
+              {features.map((f) => (
+                <div className="card feature" key={f.title}>
+                  <div className="feature-icon">{f.icon}</div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="how" className="steps-band">
+          <div className="container">
+            <div className="section-head" style={{ margin: '0 auto', textAlign: 'left' }}>
+              <h2>যেভাবে কাজ করে বিবাহ নীড়</h2>
+              <p>সহজ, সম্মানজনক ও নিরাপদ ধাপে এগিয়ে চলুন।</p>
+            </div>
+            <ol className="steps">
+              {steps.map((s, i) => (
+                <li className="step" key={s.title}>
+                  <span className="step-no">{['১', '২', '৩', '৪'][i]}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="membership" className="section">
+          <div className="container" style={{ textAlign: 'center' }}>
+            <div className="section-head">
+              <h2>আপনার প্রয়োজন অনুযায়ী প্যাকেজ</h2>
+              <p>মূল্য ও সুবিধা অ্যাডমিন প্যানেল থেকে নির্ধারণ করা হবে।</p>
+            </div>
+            <div className="plans">
+              {plans.map((p) => (
+                <article className={`card plan${p.featured ? ' plan-featured' : ''}`} key={p.name}>
+                  <span className="pill">{p.featured ? 'জনপ্রিয়' : 'মেম্বারশিপ'}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  <Link href="/register" className={`btn ${p.featured ? 'btn-gold' : 'btn-outline'}`}>
+                    বিস্তারিত দেখুন
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <p className="plan-note">bKash, Nagad ও কার্ড পেমেন্ট মার্চেন্ট অনুমোদন এবং গেটওয়ে কনফিগারেশনের পর চালু হবে।</p>
+          </div>
+        </section>
+
+        <section className="quote-band"><div className="container quote-inner"><Quote size={30}/><p>সম্পর্কের ভিত্তি হোক <strong>বিশ্বাস, সম্মান ও বোঝাপড়া</strong>—সুন্দর পরিচয়ের যাত্রা শুরু হোক এখান থেকেই।</p><span>— বিবাহ নীড়</span></div></section>
+
+        <section className="cta-band">
+          <div className="container cta-inner">
+            <div>
+              <h2>আপনার পরিচয়টি সুন্দরভাবে তুলে ধরুন।</h2>
+              <p>একটি সৎ পরিচয় হতে পারে নতুন অধ্যায়ের শুরু।</p>
+            </div>
+            <Link href="/register" className="btn btn-light">
+              প্রোফাইল তৈরি করুন <ArrowRight size={17} />
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container site-footer-inner">
+          <span>© {new Date().getFullYear()} বিবাহ নীড়</span>
+          <span>শুধুমাত্র ১৮ বছর বা তার বেশি বয়সীদের জন্য · গোপনীয়তা · নিরাপত্তা · শর্তাবলি</span>
+        </div>
+      </footer>
+    </>
+  );
+}
