@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, HeartHandshake, LockKeyhole, Search, ShieldCheck, Sparkles, UsersRound, Quote, Flower2 } from 'lucide-react';
+import { ArrowRight, BadgeCheck, HeartHandshake, LockKeyhole, Search, ShieldCheck, Sparkles } from 'lucide-react';
 import Header from '@/components/Header';
 
 const features = [
@@ -28,13 +28,12 @@ export default function Home() {
       <Header />
       <main>
         <section className="hero">
-          <div className="hero-shade" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="hero-kicker"><Flower2 size={15} /> বিশ্বাসের বন্ধনে নতুন শুরু</span>
-              <h1>জীবনের গল্পে <em>সুন্দর</em> এক অধ্যায়ের শুরু হোক।</h1>
+              <p className="eyebrow hero-eyebrow">বিশ্বাসের সঙ্গে নতুন পরিচয়ের শুরু</p>
+              <h1>আপনার জীবনের গল্পে আসুক সুন্দর এক অধ্যায়।</h1>
               <p className="lead">
-                পরিচয়ের শুরু হোক সম্মান, আন্তরিকতা আর আস্থায়। বাংলাদেশের <strong>১৮ বছর বা তার বেশি বয়সীদের</strong> জন্য তৈরি আধুনিক ম্যাট্রিমনি প্ল্যাটফর্ম।
+                বাংলাদেশের প্রাপ্তবয়স্কদের জন্য একটি আধুনিক, যত্নশীল ও গোপনীয়তাকে গুরুত্ব দেওয়া ম্যাট্রিমনি প্ল্যাটফর্ম।
               </p>
               <div className="hero-actions">
                 <Link className="btn btn-primary" href="/register">
@@ -49,34 +48,31 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="hero-art" aria-hidden="true">
-              <div className="hero-photo-frame"><div className="hero-photo-caption"><span>একসাথে পথচলার স্বপ্ন</span><b>বিবাহ নীড়</b></div></div>
-              <div className="arch">
-                <div className="arch-inner">
-                  <span className="arch-mark">বি</span>
-                  <span className="arch-rule" />
-                  <p>পরিচয়ে থাকুক আস্থা</p>
-                  <div className="arch-facts">
-                    <span>গোপনীয়তা</span>
-                    <span>১৮+</span>
-                    <span>বাংলাদেশ</span>
-                  </div>
+            <div className="hero-stage" aria-hidden="true">
+              <div className="stage-blob" />
+              <div className="stage-card">
+                <div className="stage-avatar">বি</div>
+                <span className="pill">একটি অর্থবহ পরিচয়ের পথে</span>
+                <h2 className="stage-title">পরিচয়ে থাকুক আস্থা</h2>
+                <p className="stage-text">সঠিক তথ্য, পারস্পরিক সম্মান এবং নিরাপদ যোগাযোগের ভিত্তিতে এগিয়ে চলুন।</p>
+                <div className="stage-divider" />
+                <div className="stage-stats">
+                  <span><b>১৮+</b>প্রাপ্তবয়স্ক</span>
+                  <span><b>নিরাপদ</b>তথ্য সুরক্ষা</span>
+                  <span><b>বাংলাদেশ</b>কেন্দ্রিক</span>
                 </div>
               </div>
               <div className="float-badge">
-                <Sparkles size={18} color="#c4a064" /> যত্ন নিয়ে তৈরি পরিচয়
+                <Sparkles size={18} color="#b38d4b" /> যত্ন নিয়ে তৈরি পরিচয়
               </div>
             </div>
           </div>
         </section>
 
-        <section className="proof-strip"><div className="container proof-grid"><div><UsersRound size={21}/><span><b>সম্মানজনক পরিচয়</b><small>প্রতিটি প্রোফাইলে মর্যাদা</small></span></div><div><ShieldCheck size={21}/><span><b>নিরাপত্তাকে অগ্রাধিকার</b><small>গোপনীয়তা মাথায় রেখে</small></span></div><div><HeartHandshake size={21}/><span><b>পারস্পরিক সম্মতি</b><small>দুই পক্ষের আগ্রহই মুখ্য</small></span></div></div></section>
-
         <section id="features" className="section">
           <div className="container">
             <div className="section-head">
-              <span className="eyebrow">কেন বিবাহ নীড়</span>
-              <h2>জীবনসঙ্গী খোঁজার <strong>আরও সুন্দর উপায়</strong></h2>
+              <h2>জীবনসঙ্গী খোঁজার আরও সুন্দর উপায়</h2>
               <p>নিরাপত্তা ও ব্যক্তিগত তথ্যের সুরক্ষা বজায় রেখে পরিচিত হওয়ার প্রয়োজনীয় সুবিধা।</p>
             </div>
             <div className="feature-grid">
@@ -130,8 +126,6 @@ export default function Home() {
             <p className="plan-note">bKash, Nagad ও কার্ড পেমেন্ট মার্চেন্ট অনুমোদন এবং গেটওয়ে কনফিগারেশনের পর চালু হবে।</p>
           </div>
         </section>
-
-        <section className="quote-band"><div className="container quote-inner"><Quote size={30}/><p>সম্পর্কের ভিত্তি হোক <strong>বিশ্বাস, সম্মান ও বোঝাপড়া</strong>—সুন্দর পরিচয়ের যাত্রা শুরু হোক এখান থেকেই।</p><span>— বিবাহ নীড়</span></div></section>
 
         <section className="cta-band">
           <div className="container cta-inner">

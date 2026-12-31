@@ -9,4 +9,4 @@ const items=[
  {href:'/matches',label:'আগ্রহ',icon:Sparkles,active:['/matches']},
  {href:'/profile',label:'প্রোফাইল',icon:UserRound,active:['/profile']},
 ];
-export default function BottomNav(){const pathname=usePathname();return <nav className="bottom-nav" aria-label="প্রধান নেভিগেশন">{items.map(item=>{const Icon=item.icon;const active=item.active.includes(pathname);return <Link key={item.href} href={item.href} className={`bottom-nav-item${active?' is-active':''}`}><span className="bottom-nav-icon"><Icon size={19} strokeWidth={active?2.5:1.9}/></span><span>{item.label}</span></Link>})}</nav>}
+export default function BottomNav(){const pathname=usePathname();return <nav className="bottom-nav" aria-label="প্রধান নেভিগেশন">{items.map(item=>{const Icon=item.icon;const active=item.active.includes(pathname);return <Link key={item.href} href={item.href} aria-current={active?'page':undefined} className={`bottom-nav-item${active?' is-active':''}`}><span className="bottom-nav-icon"><Icon size={19} strokeWidth={active?2.5:1.9}/></span><span>{item.label}</span></Link>})}</nav>}
