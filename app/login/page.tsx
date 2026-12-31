@@ -1,4 +1,5 @@
-import Link from 'next/link';
-import Header from '@/components/Header';
-const field={display:'block',width:'100%',padding:13,border:'1px solid #e5d9d1',borderRadius:10,margin:'8px 0 18px',background:'#faf8f6'} as const;
-export default function Login(){return <><Header/><main className="container" style={{padding:'70px 0',maxWidth:540}}><div className="card" style={{padding:30}}><div className="eyebrow">আপনাকে আবার স্বাগতম</div><h1 style={{color:'var(--wine)',fontSize:32}}>বিবাহ নীড়ে লগইন</h1><p className="muted">বাস্তব অ্যাকাউন্টের লগইন চালু করতে Supabase কনফিগারেশন প্রয়োজন। ওয়েবসাইট ঘুরে দেখতে ডেমো মোড ব্যবহার করুন।</p><label>ইমেইল<input disabled placeholder="আপনার ইমেইল" style={field}/></label><label>পাসওয়ার্ড<input disabled type="password" placeholder="পাসওয়ার্ড" style={field}/></label><button disabled className="btn btn-primary" style={{width:'100%',opacity:.5}}>লগইন (সেটআপ প্রয়োজন)</button><div style={{margin:'22px 0',display:'flex',alignItems:'center',gap:12,color:'#9a8d8d',fontSize:12}}><span style={{height:1,background:'#eee',flex:1}}/>অথবা<span style={{height:1,background:'#eee',flex:1}}/></div><Link href="/demo" className="btn btn-primary" style={{width:'100%',background:'var(--gold)',color:'#32101e'}}>ডেমো হিসেবে প্রবেশ করুন →</Link><p className="muted" style={{fontSize:12,marginTop:14}}>ডেমোতে নমুনা তথ্য দেখানো হয়। কোনো বাস্তব সদস্য, ব্যক্তিগত তথ্য বা পেমেন্ট যুক্ত নেই।</p><p style={{fontSize:13,marginTop:20}}>নতুন সদস্য? <Link href="/register" style={{color:'var(--wine)',fontWeight:700}}>প্রোফাইল তৈরি করুন</Link></p></div></main></>}
+import AuthForm from '@/components/AuthForm';
+
+export default function Login() {
+  return <AuthForm mode="login" />;
+}
