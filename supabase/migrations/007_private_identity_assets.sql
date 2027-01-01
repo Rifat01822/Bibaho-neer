@@ -31,7 +31,7 @@ begin
   end if;
   if new.user_id <> auth.uid() then
     raise exception 'identity request owner mismatch';
-  end;
+  end if;
   if new.document_path is not null and left(new.document_path, char_length(auth.uid()::text || '/')) <> auth.uid()::text || '/' then
     raise exception 'invalid identity document path';
   end if;
@@ -66,7 +66,7 @@ begin
   end if;
   if new.user_id <> auth.uid() then
     raise exception 'identity request owner mismatch';
-  end;
+  end if;
   if new.document_path is not null and left(new.document_path, char_length(auth.uid()::text || '/')) <> auth.uid()::text || '/' then
     raise exception 'invalid identity document path';
   end if;
