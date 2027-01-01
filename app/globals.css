@@ -545,3 +545,21 @@ textarea.field-input{min-height:96px;resize:vertical;line-height:1.7}
 .bubble small{display:block;font-size:11px;opacity:.7;margin-top:4px}
 .compose{display:flex;gap:10px;margin-top:14px}
 .compose .field-input{margin-top:0;flex:1}
+.voice-call-card{border:1px solid #bfdbfe;background:linear-gradient(135deg,#eff6ff,#fff 68%);box-shadow:0 12px 32px rgba(37,99,235,.10)}
+.voice-call-button{border-color:#60a5fa!important;color:#1d4ed8!important}
+.voice-call-button.btn-primary{background:linear-gradient(135deg,#2563eb,#06b6d4)!important;color:#fff!important;box-shadow:0 8px 22px rgba(37,99,235,.25)}
+.voice-call-status{background:#dbeafe!important;color:#1d4ed8!important;border:1px solid #93c5fd}
+.voice-call-calling .voice-call-status,.voice-call-incoming .voice-call-status{animation:call-status-pulse 1.5s ease-in-out infinite}
+.voice-call-in-call{background:linear-gradient(135deg,#dbeafe,#ecfeff 70%);border-color:#60a5fa;box-shadow:0 0 0 1px rgba(37,99,235,.08),0 12px 36px rgba(6,182,212,.18)}
+.voice-call-in-call .voice-call-status{background:#bfdbfe!important}
+@keyframes call-status-pulse{50%{box-shadow:0 0 0 7px rgba(37,99,235,.12);transform:scale(1.02)}}
+.compose-input-wrap{position:relative;display:flex;flex:1;min-width:0}
+.compose-input-wrap .field-input{padding-right:52px}
+.emoji-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#2563eb;cursor:pointer}
+.emoji-toggle:hover{background:#dbeafe}
+.emoji-picker{position:absolute;right:0;bottom:calc(100% + 10px);z-index:5;display:grid;grid-template-columns:repeat(4,44px);gap:4px;padding:10px;border:1px solid #bfdbfe;border-radius:16px;background:#fff;box-shadow:0 14px 36px rgba(30,64,175,.18);animation:emoji-picker-in .16s ease-out}
+.emoji-picker button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:11px;background:transparent;font-size:23px;cursor:pointer}
+.emoji-picker button:hover,.emoji-picker button:focus-visible{background:#eff6ff;outline:2px solid #93c5fd}
+@keyframes emoji-picker-in{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.compose{align-items:stretch}.compose>.btn{padding-inline:13px}.thread{padding:12px}.bubble{max-width:88%}}
+@media(prefers-reduced-motion:reduce){.voice-call-status,.emoji-picker{animation:none}}

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { SmilePlus } from 'lucide-react';
 import Header from '@/components/Header';
 import VoiceCall from '@/components/VoiceCall';
 import { getConversation, listMessages, sendMessage, subscribeMessages, type Convo, type Message } from '@/lib/chat';
@@ -15,7 +16,9 @@ export default function ThreadPage() {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [emojiOpen, setEmojiOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const emojis = ['😀', '😊', '😍', '🥰', '😘', '❤️', '💙', '💐', '🌸', '✨', '🤍', '👍', '🙏', '😂', '😉', '🌹'];
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
@@ -62,7 +65,21 @@ export default function ThreadPage() {
         </div>
 
         <form onSubmit={send} className="compose">
-          <input className="field-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="বার্তা লিখুন…" disabled={busy} />
+          <div className="compose-input-wrap">
+            <input className="field-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="বার্তা লিখুন…" disabled={busy} />
+            <button className="emoji-toggle" type="button" aria-label="ইমোজি বাছুন" aria-expanded={emojiOpen} onClick={() => setEmojiOpen((open) => !open)} disabled={busy}>
+              <SmilePlus size={20} />
+            </button>
+            {emojiOpen && (
+              <div className="emoji-picker" role="group" aria-label="ইমোজি">
+                {emojis.map((emoji) => (
+                  <button key={emoji} type="button" aria-label={`${emoji} যোগ করুন`} onClick={() => { setText((current) => `${current}${emoji}`); setEmojiOpen(false); }}>
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>পাঠান</button>
         </form>
         {msg && <p className="form-msg" style={{ marginTop: 14 }}>{msg}</p>}
