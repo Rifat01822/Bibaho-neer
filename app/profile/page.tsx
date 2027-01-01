@@ -1,2 +1,5 @@
-import MemberPortal from '@/components/MemberPortal';
-export default function Page(){return <MemberPortal section="profile"/>}
+import ProfileEditor from '@/components/ProfileEditor';
+
+export default function Page() {
+  return <ProfileEditor />;
+}

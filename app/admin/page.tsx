@@ -1,4 +1,5 @@
-import Header from '@/components/Header';
-import { Activity, CreditCard, Flag, ShieldCheck, Users } from 'lucide-react';
-const stats=[['সদস্য','—','মোট নিবন্ধিত অ্যাকাউন্ট',Users],['পর্যালোচনা বাকি','—','অনুমোদনের অপেক্ষায়',ShieldCheck],['পেমেন্ট','—','গেটওয়ে নিশ্চিত লেনদেন',CreditCard],['রিপোর্ট','—','খোলা নিরাপত্তা রিপোর্ট',Flag]] as const;
-export default function AdminPreview(){return <><Header/><main className="container" style={{padding:'48px 0'}}><div className="eyebrow">অ্যাডমিন প্যানেল</div><h1 style={{color:'var(--wine)',fontSize:40}}>অ্যাডমিন ওভারভিউ</h1><p className="muted">এটি শুধু UI প্রিভিউ। বাস্তব অ্যাডমিন ডেটা সার্ভার-অনুমোদিত Supabase query এবং role check দিয়ে লোড করতে হবে।</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:16,marginTop:28}}>{stats.map(([name,value,desc,Icon])=><div className="card" key={name} style={{padding:22}}><Icon color="var(--gold)"/><div style={{fontSize:13,color:'#786f70',marginTop:15}}>{name}</div><b style={{fontSize:32,color:'var(--wine)'}}>{value}</b><p className="muted" style={{fontSize:12}}>{desc}</p></div>)}</div><div className="card" style={{padding:22,marginTop:20}}><h2 style={{color:'var(--wine)',marginTop:0}}>অ্যাডমিন মডিউল</h2><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:12}}>{['প্রোফাইল অনুমোদন','পরিচয় যাচাই','সদস্য ব্যবস্থাপনা','সাবস্ক্রিপশন প্যাকেজ','পেমেন্ট হিসাব','নিরাপত্তা রিপোর্ট','অ্যাডমিন কার্যক্রম লগ','প্ল্যাটফর্ম সেটিংস'].map(x=><div key={x} style={{background:'#faf6f1',borderRadius:12,padding:15,fontSize:13,fontWeight:700}}>{x}</div>)}</div></div><p className="muted" style={{fontSize:12,marginTop:20,display:'flex',gap:8,alignItems:'center'}}><Activity size={15}/> এটি বাস্তব অ্যাডমিন কনসোল নয়; শুধু নকশার প্রিভিউ।</p></main></>}
+import AdminReview from '@/components/AdminReview';
+
+export default function AdminPage() {
+  return <AdminReview />;
+}

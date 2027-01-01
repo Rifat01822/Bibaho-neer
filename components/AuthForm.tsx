@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import { supabase } from '@/lib/supabase';
+import type { User } from '@supabase/supabase-js';
 
 type AuthFormProps = { mode: 'login' | 'register' };
 
@@ -34,9 +35,34 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [displayName, setDisplayName] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [gender, setGender] = useState('');
+  const [division, setDivision] = useState('');
+  const [district, setDistrict] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  async function ensureProfile(user: User) {
+    if (!supabase) return;
+    const { data: existing, error: lookupError } = await supabase
+      .from('profiles')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (existing) return;
+
+    const metadata = user.user_metadata;
+    const profile = {
+      user_id: user.id,
+      display_name: String(metadata.display_name ?? user.email?.split('@')[0] ?? 'সদস্য'),
+      gender: metadata.gender,
+      birth_date: metadata.birth_date,
+      division: metadata.division,
+      district: metadata.district,
+    };
+    const { error: insertError } = await supabase.from('profiles').insert(profile);
+    if (insertError) throw insertError;
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,6 +91,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
               display_name: displayName.trim(),
               birth_date: birthDate,
               gender,
+              division: division.trim(),
+              district: district.trim(),
             },
           },
         });
@@ -72,18 +100,20 @@ export default function AuthForm({ mode }: AuthFormProps) {
         if (signUpError) throw signUpError;
 
         if (data.session) {
+          if (data.user) await ensureProfile(data.user);
           router.push('/profile');
           router.refresh();
         } else {
           setMessage('অ্যাকাউন্ট তৈরি হয়েছে। ইমেইলে Supabase-এর confirmation link দেখুন, তারপর লগইন করুন।');
         }
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
+        const { data, error: signInError } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
         });
 
         if (signInError) throw signInError;
+        if (data.user) await ensureProfile(data.user);
         router.push('/profile');
         router.refresh();
       }
@@ -143,6 +173,28 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     <option value="male">পুরুষ</option>
                   </select>
                 </label>
+                <label>
+                  বিভাগ
+                  <input
+                    required
+                    value={division}
+                    onChange={(event) => setDivision(event.target.value)}
+                    maxLength={80}
+                    placeholder="যেমন: ঢাকা"
+                    style={field}
+                  />
+                </label>
+                <label>
+                  জেলা
+                  <input
+                    required
+                    value={district}
+                    onChange={(event) => setDistrict(event.target.value)}
+                    maxLength={80}
+                    placeholder="আপনার জেলা"
+                    style={field}
+                  />
+                </label>
               </>
             )}
             <label>
@@ -194,7 +246,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
           {isRegister && (
             <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
-              জন্মতারিখ ও লিঙ্গ এখন অ্যাকাউন্ট metadata-তে রাখা হয়; পূর্ণ প্রোফাইল database-এ সংরক্ষণের ধাপ আলাদা।
+              প্রোফাইলটি প্রথমে draft হিসেবে থাকবে; অনুমোদনের আগে অন্য সদস্যরা এটি দেখতে পারবেন না।
             </p>
           )}
           <p style={{ fontSize: 13, marginTop: 20 }}>
