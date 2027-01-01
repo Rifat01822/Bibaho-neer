@@ -35,15 +35,29 @@ export async function setProfileStatus(userId: string, status: 'approved' | 'rej
   await audit('profile_status', 'profile', userId, { status });
 }
 
-export type PendingVerification = { id: string; user_id: string; document_path: string; created_at: string; url: string | null };
+export type PendingVerification = {
+  id: string;
+  user_id: string;
+  document_path: string;
+  document_back_path: string | null;
+  selfie_path: string | null;
+  created_at: string;
+  url: string | null;
+  backUrl: string | null;
+  selfieUrl: string | null;
+};
 
 export async function listPendingVerifications(): Promise<PendingVerification[]> {
   const sb = client();
-  const { data, error } = await sb.from('verification_requests').select('id,user_id,document_path,created_at').eq('status', 'pending').order('created_at');
+  const { data, error } = await sb.from('verification_requests').select('id,user_id,document_path,document_back_path,selfie_path,created_at').eq('status', 'pending').order('created_at');
   if (error) throw error;
-  return Promise.all((data ?? []).map(async (row: Omit<PendingVerification, 'url'>) => {
-    const { data: signed } = await sb.storage.from('identity-docs').createSignedUrl(row.document_path, 300);
-    return { ...row, url: signed?.signedUrl ?? null };
+  return Promise.all((data ?? []).map(async (row: Omit<PendingVerification, 'url' | 'backUrl' | 'selfieUrl'>) => {
+    const [front, back, selfie] = await Promise.all([
+      sb.storage.from('identity-docs').createSignedUrl(row.document_path, 300),
+      row.document_back_path ? sb.storage.from('identity-docs').createSignedUrl(row.document_back_path, 300) : Promise.resolve({ data: null }),
+      row.selfie_path ? sb.storage.from('identity-docs').createSignedUrl(row.selfie_path, 300) : Promise.resolve({ data: null }),
+    ]);
+    return { ...row, url: front.data?.signedUrl ?? null, backUrl: back.data?.signedUrl ?? null, selfieUrl: selfie.data?.signedUrl ?? null };
   }));
 }
 

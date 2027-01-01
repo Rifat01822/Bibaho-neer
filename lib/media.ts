@@ -67,6 +67,98 @@ export async function uploadIdDocument(file: File): Promise<void> {
   if (error) { await sb.storage.from('identity-docs').remove([path]); throw error; }
 }
 
+export type IdentityAssetKind = 'front' | 'back' | 'selfie';
+
+export type IdentityAsset = {
+  id: string | null;
+  status: string | null;
+  frontPath: string | null;
+  backPath: string | null;
+  selfiePath: string | null;
+  frontUrl: string | null;
+  backUrl: string | null;
+  selfieUrl: string | null;
+};
+
+async function signIdentityUrl(sb: ReturnType<typeof client>, path: string | null): Promise<string | null> {
+  if (!path) return null;
+  const { data } = await sb.storage.from('identity-docs').createSignedUrl(path, 3600);
+  return data?.signedUrl ?? null;
+}
+
+export async function getMyIdentityAssets(): Promise<IdentityAsset> {
+  const sb = client();
+  const owner = await uid();
+  const { data, error } = await sb
+    .from('verification_requests')
+    .select('id,status,document_path,document_back_path,selfie_path')
+    .eq('user_id', owner)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return { id: null, status: null, frontPath: null, backPath: null, selfiePath: null, frontUrl: null, backUrl: null, selfieUrl: null };
+  const [frontUrl, backUrl, selfieUrl] = await Promise.all([
+    signIdentityUrl(sb, data.document_path),
+    signIdentityUrl(sb, data.document_back_path),
+    signIdentityUrl(sb, data.selfie_path),
+  ]);
+  return {
+    id: data.id,
+    status: data.status,
+    frontPath: data.document_path,
+    backPath: data.document_back_path,
+    selfiePath: data.selfie_path,
+    frontUrl,
+    backUrl,
+    selfieUrl,
+  };
+}
+
+export async function uploadIdentityAsset(file: File, kind: IdentityAssetKind): Promise<void> {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('শুধু JPG, PNG বা WebP ছবি দিন।');
+  if (file.size > MAX_BYTES) throw new Error('ফাইলের আকার ৫ MB-এর বেশি হতে পারবে না।');
+  const sb = client();
+  const owner = await uid();
+  const path = `${owner}/identity/${kind}-${Date.now()}-${safeName(file.name)}`;
+  const { error: upErr } = await sb.storage.from('identity-docs').upload(path, file, { contentType: file.type });
+  if (upErr) throw upErr;
+
+  const current = await getMyIdentityAssets();
+  const column = kind === 'front' ? 'document_path' : kind === 'back' ? 'document_back_path' : 'selfie_path';
+  const oldPath = kind === 'front' ? current.frontPath : kind === 'back' ? current.backPath : current.selfiePath;
+
+  if (current.id) {
+    const update: Record<string, unknown> = { [column]: path, status: 'pending' };
+    const { error } = await sb.from('verification_requests').update(update).eq('id', current.id).eq('user_id', owner);
+    if (error) { await sb.storage.from('identity-docs').remove([path]); throw error; }
+  } else {
+    const insert: Record<string, unknown> = {
+      user_id: owner,
+      status: 'pending',
+    };
+    if (kind === 'front') insert.document_path = path;
+    if (kind === 'back') insert.document_back_path = path;
+    if (kind === 'selfie') insert.selfie_path = path;
+    const { error } = await sb.from('verification_requests').insert(insert);
+    if (error) { await sb.storage.from('identity-docs').remove([path]); throw error; }
+  }
+  if (oldPath) await sb.storage.from('identity-docs').remove([oldPath]);
+}
+
+export async function removeIdentityAsset(kind: IdentityAssetKind): Promise<void> {
+  const sb = client();
+  const owner = await uid();
+  const current = await getMyIdentityAssets();
+  if (!current.id) return;
+  const column = kind === 'front' ? 'document_path' : kind === 'back' ? 'document_back_path' : 'selfie_path';
+  const path = kind === 'front' ? current.frontPath : kind === 'back' ? current.backPath : current.selfiePath;
+  if (!path) return;
+  const { error } = await sb.from('verification_requests').update({ [column]: null }).eq('id', current.id).eq('user_id', owner);
+  if (error) throw error;
+  await sb.storage.from('identity-docs').remove([path]);
+}
+
 export async function myVerificationStatus(): Promise<string | null> {
   const { data, error } = await client().from('verification_requests').select('status,created_at').order('created_at', { ascending: false }).limit(1);
   if (error) throw error;

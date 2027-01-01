@@ -73,9 +73,20 @@ export default function AdminPanel() {
           {verifications.length === 0 && <p className="muted">কোনো অপেক্ষমাণ নথি নেই।</p>}
           {verifications.map((v) => (
             <Row key={v.id}>
-              <div>
-                {v.url ? <a href={v.url} target="_blank" rel="noreferrer" style={{ color: 'var(--wine)', fontWeight: 700 }}>নথি দেখুন ↗</a> : <span className="muted">লিংক তৈরি হয়নি</span>}
-                <div className="muted" style={{ fontSize: 12 }}>{new Date(v.created_at).toLocaleString('bn-BD')}</div>
+              <div style={{ flex: '1 1 420px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(100px,1fr))', gap: 8 }}>
+                  {[
+                    ['NID সামনের ছবি', v.url],
+                    ['NID পেছনের ছবি', v.backUrl],
+                    ['ক্যামেরা সেলফি', v.selfieUrl],
+                  ].map(([label, url]) => (
+                    <div key={String(label)}>
+                      {url ? <a href={String(url)} target="_blank" rel="noreferrer"><img src={String(url)} alt={String(label)} style={{ width: '100%', height: 140, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--line)' }} /></a> : <div style={{ height: 140, borderRadius: 10, border: '1px dashed var(--line)', display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 12 }}>ছবি নেই</div>}
+                      <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>{String(label)}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>{new Date(v.created_at).toLocaleString('bn-BD')}</div>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => act(() => decideVerification(v.id, v.user_id, true), 'যাচাই সম্পন্ন হয়েছে।')}>যাচাইকৃত</button>
