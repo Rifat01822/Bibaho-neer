@@ -538,13 +538,19 @@ textarea.field-input{min-height:96px;resize:vertical;line-height:1.7}
 .person-photo{width:100%;height:100%;object-fit:cover;display:block}
 .chat-list{display:grid;gap:12px}
 .chat-row{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.thread{display:flex;flex-direction:column;gap:10px;padding:18px;min-height:52vh;max-height:64vh;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card)}
-.bubble{max-width:78%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.65;word-break:break-word;white-space:pre-wrap}
-.bubble.me{align-self:flex-end;background:linear-gradient(160deg,#7a2450,#4f1429);color:#fbf4ea;border-bottom-right-radius:6px}
+.thread{display:flex;flex-direction:column;gap:7px;padding:18px;min-height:52vh;max-height:64vh;overflow-y:auto;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);border:1px solid var(--line);border-radius:var(--radius-card)}
+.bubble{max-width:78%;padding:9px 13px;border-radius:20px;font-size:15px;line-height:1.55;word-break:break-word;white-space:pre-wrap;animation:bubble-in .16s ease-out}
+.bubble.me{align-self:flex-end;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-bottom-right-radius:6px;box-shadow:0 5px 14px rgba(37,99,235,.16)}
 .bubble.them{align-self:flex-start;background:#f6efe7;color:var(--ink);border-bottom-left-radius:6px}
 .bubble small{display:block;font-size:11px;opacity:.7;margin-top:4px}
-.compose{display:flex;gap:10px;margin-top:14px}
+.bubble.me small{color:rgba(255,255,255,.78)}
+@keyframes bubble-in{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+.compose{display:flex;align-items:center;gap:8px;margin-top:14px}
 .compose .field-input{margin-top:0;flex:1}
+.compose-input-wrap .field-input{height:46px;border-radius:24px;border-color:#dbe4f0;background:#fff;padding-left:16px}
+.messenger-send{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;cursor:pointer;box-shadow:0 7px 18px rgba(37,99,235,.22);transition:transform .16s,box-shadow .16s}
+.messenger-send:hover:not(:disabled){transform:translateY(-1px) scale(1.03);box-shadow:0 9px 22px rgba(37,99,235,.28)}
+.messenger-send:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .voice-call-card{border:1px solid #bfdbfe;background:linear-gradient(135deg,#eff6ff,#fff 68%);box-shadow:0 12px 32px rgba(37,99,235,.10)}
 .voice-call-button{border-color:#60a5fa!important;color:#1d4ed8!important}
 .voice-call-button.btn-primary{background:linear-gradient(135deg,#2563eb,#06b6d4)!important;color:#fff!important;box-shadow:0 8px 22px rgba(37,99,235,.25)}

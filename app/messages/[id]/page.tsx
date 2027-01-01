@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { SmilePlus } from 'lucide-react';
+import { SendHorizontal, Smile } from 'lucide-react';
 import Header from '@/components/Header';
 import VoiceCall from '@/components/VoiceCall';
 import { getConversation, listMessages, sendMessage, subscribeMessages, type Convo, type Message } from '@/lib/chat';
@@ -68,7 +68,7 @@ export default function ThreadPage() {
           <div className="compose-input-wrap">
             <input className="field-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="বার্তা লিখুন…" disabled={busy} />
             <button className="emoji-toggle" type="button" aria-label="ইমোজি বাছুন" aria-expanded={emojiOpen} onClick={() => setEmojiOpen((open) => !open)} disabled={busy}>
-              <SmilePlus size={20} />
+              <Smile size={20} />
             </button>
             {emojiOpen && (
               <div className="emoji-picker" role="group" aria-label="ইমোজি">
@@ -80,7 +80,9 @@ export default function ThreadPage() {
               </div>
             )}
           </div>
-          <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>পাঠান</button>
+          <button className="messenger-send" type="submit" disabled={busy || !text.trim()} aria-label="বার্তা পাঠান">
+            <SendHorizontal size={20} />
+          </button>
         </form>
         {msg && <p className="form-msg" style={{ marginTop: 14 }}>{msg}</p>}
       </main>
