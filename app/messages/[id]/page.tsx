@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import Header from '@/components/Header';
 import VoiceCall from '@/components/VoiceCall';
-import { getConversation, listMessages, sendMessage, subscribeMessages, hasActiveMembership, type Convo, type Message } from '@/lib/chat';
+import { getConversation, listMessages, sendMessage, subscribeMessages, type Convo, type Message } from '@/lib/chat';
 import { getCurrentUserId, errorText } from '@/lib/profiles';
 
 export default function ThreadPage() {
@@ -13,7 +13,6 @@ export default function ThreadPage() {
   const [me, setMe] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
-  const [active, setActive] = useState(true);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -22,8 +21,8 @@ export default function ThreadPage() {
     let unsub: (() => void) | undefined;
     (async () => {
       try {
-        const [c, uid, list, act] = await Promise.all([getConversation(id), getCurrentUserId(), listMessages(id), hasActiveMembership()]);
-        setConvo(c); setMe(uid); setMessages(list); setActive(act);
+        const [c, uid, list] = await Promise.all([getConversation(id), getCurrentUserId(), listMessages(id)]);
+        setConvo(c); setMe(uid); setMessages(list);
         unsub = subscribeMessages(id, (m) => setMessages((old) => (old.some((x) => x.id === m.id) ? old : [...old, m])));
       } catch (e) { setMsg(errorText(e)); }
     })();
@@ -49,8 +48,7 @@ export default function ThreadPage() {
       <main className="container" style={{ padding: '30px 0 100px', maxWidth: 760 }}>
         <Link href="/messages" className="text-link">← সব কথোপকথন</Link>
         <h1 style={{ color: 'var(--wine)', fontSize: 28, margin: '10px 0 16px' }}>{convo?.partnerName ?? 'কথোপকথন'}</h1>
-        {convo && <VoiceCall conversationId={id} allowed={active} />}
-        {!active && <div className="demo-note">বার্তা পাঠাতে সক্রিয় সদস্যপদ প্রয়োজন। <Link href="/subscribe" style={{ color: 'var(--wine)', fontWeight: 700 }}>সদস্যপদ দেখুন</Link></div>}
+        {convo && <VoiceCall conversationId={id} allowed />}
 
         <div className="thread">
           {messages.length === 0 && <p className="muted" style={{ margin: 'auto', textAlign: 'center' }}>প্রথম বার্তা পাঠিয়ে শুরু করুন।</p>}
@@ -64,8 +62,8 @@ export default function ThreadPage() {
         </div>
 
         <form onSubmit={send} className="compose">
-          <input className="field-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="বার্তা লিখুন…" disabled={!active || busy} />
-          <button className="btn btn-primary" type="submit" disabled={!active || busy || !text.trim()}>পাঠান</button>
+          <input className="field-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="বার্তা লিখুন…" disabled={busy} />
+          <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>পাঠান</button>
         </form>
         {msg && <p className="form-msg" style={{ marginTop: 14 }}>{msg}</p>}
       </main>

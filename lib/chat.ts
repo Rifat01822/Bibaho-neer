@@ -49,7 +49,7 @@ export async function listMessages(conversationId: string): Promise<Message[]> {
   return data ?? [];
 }
 
-// Sending needs an active membership; RLS rejects the insert otherwise.
+// Sending is free for matched members; RLS still enforces match membership and blocks.
 export async function sendMessage(conversationId: string, body: string): Promise<Message> {
   const me = await getCurrentUserId();
   if (!me) throw new Error('লগইন প্রয়োজন');
@@ -57,7 +57,7 @@ export async function sendMessage(conversationId: string, body: string): Promise
   if (!text) throw new Error('বার্তা খালি রাখা যাবে না।');
   const { data, error } = await client().from('messages').insert({ conversation_id: conversationId, sender_id: me, body: text }).select('id,sender_id,body,created_at').single();
   if (error) {
-    if (error.code === '42501') throw new Error('বার্তা পাঠাতে সক্রিয় সদস্যপদ প্রয়োজন।');
+    if (error.code === '42501') throw new Error('শুধু ম্যাচের সদস্যরা বার্তা পাঠাতে পারবেন; ব্লক করা থাকলে বার্তা যাবে না।');
     throw error;
   }
   return data;

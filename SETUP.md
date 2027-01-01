@@ -30,6 +30,8 @@ New profiles start as `draft`. Submit them (status `pending`) from the profile p
 ## Existing database
 After preparing a staging-upgrade migration for the v14 source, run `006_profile_submission.sql` on databases that use the v14 profile moderation trigger. This migration only allows members to move `draft` or `rejected` profiles to `pending`; members cannot set `approved` or `verify_status`.
 
+To keep chat and audio calls free for matched users, run `007_free_chat_and_calls.sql` after migrations 004 and 005. It removes the subscription requirement but retains match-membership and block checks.
+
 ## Audio calls
 - Run migration 005. It only allows the two members of a match to join a `call:<conversation id>` channel.
 - Calls use the browser's WebRTC with a public STUN server. Some mobile networks will fail. Tell users to switch to Wi-Fi or another network if a call does not connect. A TURN server would fix this but has a cost.

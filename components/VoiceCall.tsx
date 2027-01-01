@@ -41,7 +41,6 @@ export default function VoiceCall({ conversationId, allowed }: { conversationId:
         </>)}
         {state === 'connecting' && (<><span className="pill">সংযুক্ত হচ্ছে…</span><button className="btn btn-outline btn-sm" onClick={() => sessionRef.current?.hangup()}><PhoneOff size={15} /> শেষ করুন</button></>)}
         {state === 'in-call' && (<><span className="pill"><Mic size={14} /> কথা বলা চলছে</span><button className="btn btn-outline btn-sm" onClick={() => sessionRef.current?.hangup()}><PhoneOff size={15} /> শেষ করুন</button></>)}
-        {!allowed && state === 'idle' && <span className="muted" style={{ fontSize: 13 }}>কল করতে সক্রিয় সদস্যপদ প্রয়োজন।</span>}
       </div>
       {note && <p className="muted" style={{ fontSize: 13, margin: 0 }}>{note}</p>}
       <audio ref={audioRef} autoPlay playsInline />
