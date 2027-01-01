@@ -207,6 +207,19 @@ export async function saveMyProfile(input: ProfileInput): Promise<void> {
   if (e2) throw e2;
 }
 
+export async function submitMyProfileForReview(): Promise<void> {
+  const sb = client();
+  const { data: auth } = await sb.auth.getUser();
+  const user = auth.user;
+  if (!user) throw new Error('লগইন প্রয়োজন');
+  const { error } = await sb
+    .from('profiles')
+    .update({ status: 'pending' })
+    .eq('user_id', user.id)
+    .in('status', ['draft', 'rejected']);
+  if (error) throw error;
+}
+
 export async function signOut(): Promise<void> {
   if (supabase) await supabase.auth.signOut();
 }

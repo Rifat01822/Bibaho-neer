@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Clock } from 'lucide-react';
-import { getMyProfile, saveMyProfile, errorText, type ProfileInput, type OwnProfile } from '@/lib/profiles';
+import { getMyProfile, saveMyProfile, submitMyProfileForReview, errorText, type ProfileInput } from '@/lib/profiles';
 
 const DIVISIONS = ['ঢাকা', 'চট্টগ্রাম', 'রাজশাহী', 'খুলনা', 'বরিশাল', 'সিলেট', 'রংপুর', 'ময়মনসিংহ'];
 const EDUCATION = ['এসএসসি', 'এইচএসসি', 'স্নাতক', 'স্নাতকোত্তর', 'অন্যান্য'];
@@ -77,6 +77,23 @@ export default function ProfileEditor({ onSaved }: { onSaved?: () => void }) {
     }
   }
 
+  async function submitForReview() {
+    const problem = validate();
+    if (problem) { setMsg({ text: problem, ok: false }); return; }
+    setBusy(true); setMsg(null);
+    try {
+      await saveMyProfile(form);
+      await submitMyProfileForReview();
+      setStatus('pending');
+      setMsg({ text: 'প্রোফাইল পর্যালোচনার জন্য জমা হয়েছে।', ok: true });
+      onSaved?.();
+    } catch (err) {
+      setMsg({ text: errorText(err), ok: false });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (loading) return <p className="muted">প্রোফাইল লোড হচ্ছে…</p>;
 
   return (
@@ -115,6 +132,11 @@ export default function ProfileEditor({ onSaved }: { onSaved?: () => void }) {
       <button className="btn btn-primary" type="submit" disabled={busy} style={{ width: '100%' }}>
         {busy ? 'সংরক্ষণ হচ্ছে…' : 'প্রোফাইল সংরক্ষণ করুন'}
       </button>
+      {(status === 'draft' || status === 'rejected' || status === null) && (
+        <button className="btn btn-outline" type="button" disabled={busy} onClick={() => void submitForReview()} style={{ width: '100%', marginTop: 10 }}>
+          পর্যালোচনার জন্য জমা দিন
+        </button>
+      )}
       {msg && <p className={`form-msg${msg.ok ? ' ok' : ''}`}>{msg.text}</p>}
       <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
         মোবাইল নম্বর ও জন্মতারিখ প্রকাশ্যে দেখানো হবে না। প্রোফাইল অনুমোদনের পরেই অন্য সদস্যরা দেখতে পারবেন।

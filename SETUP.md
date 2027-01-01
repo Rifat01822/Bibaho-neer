@@ -27,6 +27,9 @@ The plans are seeded with price 0 and inactive. Set real prices, then:
 ## 5. Approve members
 New profiles start as `draft`. Submit them (status `pending`) from the profile page, then approve in `/admin`.
 
+## Existing database
+After preparing a staging-upgrade migration for the v14 source, run `006_profile_submission.sql` on databases that use the v14 profile moderation trigger. This migration only allows members to move `draft` or `rejected` profiles to `pending`; members cannot set `approved` or `verify_status`.
+
 ## Audio calls
 - Run migration 005. It only allows the two members of a match to join a `call:<conversation id>` channel.
 - Calls use the browser's WebRTC with a public STUN server. Some mobile networks will fail. Tell users to switch to Wi-Fi or another network if a call does not connect. A TURN server would fix this but has a cost.
